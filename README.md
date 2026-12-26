@@ -1,83 +1,45 @@
-# Maintainer needed
+# tree-sitter-jakt
 
-Please open a issue if you would like to maintain this project.
+[![CI](https://github.com/grammar-grove/tree-sitter-jakt/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-jakt/actions/workflows/ci.yml)
 
-# Tree-Sitter Jakt
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Jakt, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-[Jakt](https://github.com/SerenityOS/jakt) grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+## Origin
 
-Jakt is a memory safe programming language created for SerenityOS that transpiles to C++.
+Taken with its history from [SerenityOS/tree-sitter-jakt](https://github.com/SerenityOS/tree-sitter-jakt). Upstream
+changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## Roadmap
+## Use
 
-tree-sitter-jakt implements 100% (330/330) of the Jakt Samples as of February 26, 2023
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-## Screenshot
+## Known limitations
 
-[Screenshots](https://github.com/demizer/tree-sitter-jakt/issues/1)
+- `comptime` generic parameters (`fn f<comptime N: i32>()`) are errors.
+- Type aliases (`type Id = i32`) are read as two expressions.
+- `relative parent(n)` imports and generic trait arguments in `implements(Add<A, B>)` are errors.
+- Open problems are tracked in the [issues](https://github.com/grammar-grove/tree-sitter-jakt/issues).
 
-## How to run tests
+## Develop
 
-The [tree-sitter cli](https://github.com/tree-sitter/tree-sitter/blob/master/cli/README.md) is required to run tests.
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
-tree-sitter generate && tree-sitter test
-```
-## Contributing
 
-See the [CONTRIBUTING.md](./CONTRIBUTING.md).
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-## How to install in Neovim
+## License
 
-Note: this step is only temporary. The highlighter will eventually be added to the nvim-tressitter project to be included with neovim.
-
-1. Add the following to the neovim (lua) config:
-
-   ```lua
-   local parser_config = require "nvim-treesitter.parsers".get_parser_configs()
-   parser_config.jakt = {
-     install_info = {
-       url = "https://github.com/demizer/tree-sitter-jakt.git", -- local path or git repo
-       files = {"src/parser.c", "src/scanner.c"},
-       -- optional entries:
-       branch = "main", -- default branch in case of git repo if different from master
-       generate_requires_npm = false, -- if stand-alone parser without npm dependencies
-       requires_generate_from_grammar = false, -- if folder contains pre-generated src/parser.c
-     },
-   }
-   ```
-
-1. Manually install the highlighter
-
-   [See nvim-treesitter instructions](https://github.com/nvim-treesitter/nvim-treesitter#adding-queries)
-
-   `highlights.scm` is contained in the tree-sitter-jakt repository.
-
-   ```
-   mkdir -p ~/.config/nvim/queries/jakt
-   cp queries/* ~/.config/nvim/queries/jakt/
-   ```
-
-1. Install tree-sitter-jakt using neovim
-
-   ```
-   :TSInstall jakt
-   ```
-
-1. checkhealth in neovim
-
-   ```
-   :checkhealth
-   ```
-
-1. `jakt` should be contained in the tree-sitter parsers and should it should have a check
-   under `highlight`.
-
-1. Configure filetype detection
- 
-   ```lua
-   vim.filetype.add { extension = { jakt = "jakt"} }
-   ```
-   
-1. Open a jakt file
-
+Upstream's work is under the [BSD 2-Clause License](LICENSE-BSD-2-Clause), with upstream's authorship retained; our
+changes are under the [MIT License](LICENSE). [NOTICE](NOTICE) lists the modified files and the code taken from other
+projects.

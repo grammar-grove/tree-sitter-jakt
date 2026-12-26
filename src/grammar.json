@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "jakt",
   "word": "identifier",
   "rules": {
@@ -4465,7 +4466,7 @@
                           },
                           {
                             "type": "PATTERN",
-                            "value": "u{[0-9a-fA-F]+}"
+                            "value": "u\\{[0-9a-fA-F]+\\}"
                           },
                           {
                             "type": "PATTERN",
@@ -4532,7 +4533,7 @@
                           },
                           {
                             "type": "PATTERN",
-                            "value": "u{[0-9a-fA-F]+}"
+                            "value": "u\\{[0-9a-fA-F]+\\}"
                           },
                           {
                             "type": "PATTERN",
@@ -4997,7 +4998,7 @@
               },
               {
                 "type": "PATTERN",
-                "value": "u{[0-9a-fA-F]+}"
+                "value": "u\\{[0-9a-fA-F]+\\}"
               },
               {
                 "type": "PATTERN",
@@ -6430,8 +6431,7 @@
     "_type_identifier",
     "trait_identifier",
     "_statement",
-    "declaration",
-    "ReferenceError"
+    "declaration"
   ],
   "supertypes": [
     "_expression",
@@ -6439,6 +6439,6 @@
     "_literal",
     "_statement",
     "_pattern"
-  ]
+  ],
+  "reserved": {}
 }
-

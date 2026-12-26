@@ -1,0 +1,29 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "jakt",
+      "camelcase": "Jakt",
+      "scope": "source.jakt",
+      "path": ".",
+      "file-types": ["jakt"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "injection-regex": "^jakt$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-2-Clause AND MIT",
+    "description": "Jakt grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Jesus Alvarez",
+        "email": "jeezusjr@gmail.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-jakt"
+    }
+  }
+}

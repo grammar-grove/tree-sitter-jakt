@@ -1,0 +1,20 @@
+tree-sitter-jakt
+
+This product includes tree-sitter-jakt by Jesus Alvarez (https://github.com/SerenityOS/tree-sitter-jakt), licensed
+under the BSD 2-Clause License; see LICENSE-BSD-2-Clause.
+
+It contains:
+
+- under test/corpus/, sample programs from Jakt (https://github.com/SerenityOS/jakt), BSD 2-Clause License,
+  Copyright (c) 2022, JT, Andreas Kling. All rights reserved. The conditions and disclaimer are those of
+  LICENSE-BSD-2-Clause;
+- in queries/highlights.scm and grammar.js, parts that follow tree-sitter-rust
+  (https://github.com/tree-sitter/tree-sitter-rust), MIT License, Copyright (c) 2017 Maxim Sokolov; see LICENSE.
+
+Modifications were made to upstream's files after commit e67a5de093cab9eb79be721bf39bc9115193534a:
+
+- grammar.js: braces of unicode escapes are escaped, as the current tree-sitter CLI requires.
+- test/corpus/enums/destructuring_assignment.txt: valid Jakt.
+- tree-sitter.json: added. The files under src/ are generated.
+
+The modifications are licensed under the MIT License; see LICENSE.
